@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Estudos - Bases Procedimentais da Administração Pública</title>
+    <style>
+        :root {
+            --primary-color: #003366;
+            --secondary-color: #00509e;
+            --accent-color: #ffcc00;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --card-bg: #fff;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Tabs Navigation */
+        .sidebar {
+            width: 250px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .sidebar button {
+            display: block;
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 15px;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .sidebar button:hover, .sidebar button.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+        }
+
+        /* Quiz Styles */
+        .question-card {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .options label {
+            display: block;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .options label:hover {
+            background: #f0f8ff;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            font-weight: bold;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary-color);
+        }
+
+        #result-container {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            display: none;
+            font-size: 1.2rem;
+        }
+
+        .score-good { background-color: #d4edda; color: var(--success); border: 1px solid #c3e6cb; }
+        .score-bad { background-color: #f8d7da; color: var(--danger); border: 1px solid #f5c6cb; }
+
+        .correct-answer { background-color: #d4edda !important; border-color: var(--success) !important; }
+        .wrong-answer { background-color: #f8d7da !important; border-color: var(--danger) !important; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bases Procedimentais da Administração Pública</h1>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <button class="tab-link active" onclick="openTab(event, 'resumo')">Resumo Teórico</button>
+            <button class="tab-link" onclick="openTab(event, 'simulado')">Simulado (30 Questões)</button>
+        </aside>
+
+        <main class="content">
+            <div id="resumo" class="tab-content active">
+                <h2>Resumo Dinâmico</h2>
+                
+                <h3>1. Intervenção do Estado na Propriedade</h3>
+                <p>O Estado pode intervir na propriedade privada visando o interesse coletivo[cite: 380]. As principais formas são:</p>
+                <ul>
+                    <li><strong>Desapropriação:</strong> Retirada compulsória do bem. Pode ser Ordinária (necessidade/utilidade pública, indenização prévia e em dinheiro) ou Extraordinária (descumprimento da função social, indenização em títulos)[cite: 385, 390, 392, 393]. Possui fase declaratória (decreto) e executória[cite: 397, 405].</li>
+                    <li><strong>Tombamento:</strong> Proteção de bens de valor histórico/cultural. Não retira a propriedade, impõe dever de conservação e, regra geral, não gera indenização[cite: 428, 437, 438].</li>
+                    <li><strong>Limitação Administrativa:</strong> Imposição geral (ex: zoneamento, recuo de calçada). Não gera indenização[cite: 450, 453, 454].</li>
+                    <li><strong>Requisição Administrativa:</strong> Uso transitório em caso de perigo público iminente. Indenização apenas ulterior, se houver dano[cite: 472, 477].</li>
+                    <li><strong>Servidão Administrativa:</strong> Direito real de gozo imposto ao imóvel (ex: fios de energia). Tem caráter perpétuo e gera indenização[cite: 486, 491].</li>
+                </ul>
+
+                <h3>2. Serviços Públicos</h3>
+                <p>Atividades prestadas pelo Estado ou delegados para satisfazer necessidades sociais[cite: 498]. Regidos pelos princípios da Continuidade, Mutabilidade, Modicidade das tarifas e Generalidade[cite: 502, 503, 504, 505].</p>
+                <ul>
+                    <li><strong>Concessão:</strong> Contrato administrativo, licitação obrigatória, pessoa jurídica/consórcio, prazo determinado, NÃO precária[cite: 531, 532, 533, 534, 536, 537].</li>
+                    <li><strong>Permissão:</strong> Contrato de adesão, exige licitação, PF ou PJ, PRECÁRIA[cite: 546, 548, 549, 550, 551].</li>
+                    <li><strong>Autorização:</strong> Ato unilateral, discricionário, PRECÁRIO, inexigível licitação[cite: 553, 555, 556, 557].</li>
+                </ul>
+
+                <h3>3. Bens Públicos</h3>
+                <p>Pertencem às pessoas jurídicas de direito público interno[cite: 563]. Possuem regime de inalienabilidade, imprescritibilidade e impenhorabilidade[cite: 566, 567, 568].</p>
+                <ul>
+                    <li><strong>Uso comum do povo:</strong> Praças, ruas, mares[cite: 571].</li>
+                    <li><strong>Uso especial:</strong> Repartições, viaturas, escolas (afetados ao serviço)[cite: 572].</li>
+                    <li><strong>Dominicais:</strong> Patrimônio disponível. Podem ser alienados[cite: 573].</li>
+                </ul>
+
+                <h3>4. Controle da Administração</h3>
+                <ul>
+                    <li><strong>Controle Interno (Autotutela):</strong> A própria administração anula atos ilegais ou revoga atos inoportunos[cite: 585].</li>
+                    <li><strong>Controle Externo:</strong> Exercido pelo Legislativo (político e financeiro) e pelo Judiciário (controle estrito de legalidade)[cite: 588, 589, 590].</li>
+                </ul>
+            </div>
+
+            <div id="simulado" class="tab-content">
+                <h2>Simulado - 30 Questões</h2>
+                <p>Responda as questões abaixo. O resultado e a correção aparecerão no final ao clicar em "Finalizar Simulado".</p>
+                
+                <form id="quiz-form">
+                    <div id="quiz-container"></div>
+                    <button type="submit" class="btn-submit">Finalizar Simulado</button>
+                </form>
+                
+                <div id="result-container"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Tab Navigation Logic
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-link");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Quiz Data - 30 Questions styled after UNIP
+        const quizData = [
+            {
+                q: "1. Sobre a desapropriação extraordinária de imóvel rural que descumpre a função social da propriedade, é correto afirmar que:",
+                opt: [
+                    "A indenização será paga previamente, de forma justa e em dinheiro.",
+                    "A indenização será paga em títulos da dívida pública, resgatáveis em até 10 anos.",
+                    "Compete ao Município a desapropriação, com pagamento em títulos da dívida agrária.",
+                    "Compete à União, mediante pagamento em títulos da dívida agrária, resgatáveis em até 20 anos.",
+                    "A pequena propriedade rural é sempre passível dessa desapropriação, independentemente de o proprietário possuir outra."
+                ],
+                ans: 3
+            },
+            {
+                q: "2. Julgue as seguintes afirmativas sobre as fases da desapropriação:\nI) A fase declaratória fixa o estado do bem e permite ao Poder Público a entrada no imóvel para vistorias.\nII) A fase executória só pode ocorrer pela via judicial.\nIII) O prazo de caducidade do decreto de utilidade pública é de 5 anos.\nEstão corretas:",
+                opt: [
+                    "Apenas I.",
+                    "Apenas II e III.",
+                    "Apenas I e III.",
+                    "I, II e III.",
+                    "Apenas III."
+                ],
+                ans: 2
+            },
+            {
+                q: "3. Ocorre a tredestinação lícita quando:",
+                opt: [
+                    "O expropriante dá ao imóvel destinação privada, gerando direito de retrocessão.",
+                    "O expropriante desiste da desapropriação antes do pagamento da indenização.",
+                    "O expropriante dá ao imóvel uma destinação pública diversa daquela mencionada no ato expropriatório, não gerando retrocessão.",
+                    "O Poder Público transfere o bem para uma concessionária de serviço público sem licitação.",
+                    "O proprietário retoma o imóvel alegando urgência."
+                ],
+                ans: 2
+            },
+            {
+                q: "4. No que tange ao tombamento, assinale a alternativa incorreta:",
+                opt: [
+                    "O proprietário do bem tombado perde a propriedade em favor do Estado.",
+                    "O tombamento pode incidir sobre bens móveis ou imóveis, públicos ou privados.",
+                    "A conservação é a principal obrigação decorrente do tombamento.",
+                    "Em regra, o tombamento não gera direito à indenização.",
+                    "O tombamento compulsório ocorre quando o proprietário discorda da inscrição do bem."
+                ],
+                ans: 0
+            },
+            {
+                q: "5. A imposição geral da Prefeitura para que os novos prédios de determinado bairro observem uma altura máxima por estarem próximos à rota de aviões configura:",
+                opt: [
+                    "Servidão administrativa.",
+                    "Ocupação provisória.",
+                    "Limitação administrativa.",
+                    "Requisição administrativa.",
+                    "Tombamento parcial."
+                ],
+                ans: 2
+            },
+            {
+                q: "6. Diante do rompimento repentino de uma barragem, a Defesa Civil utiliza os barcos particulares dos moradores locais para resgatar vítimas. Esse ato fundamenta-se na:",
+                opt: [
+                    "Desapropriação extraordinária.",
+                    "Requisição administrativa.",
+                    "Ocupação provisória.",
+                    "Servidão administrativa.",
+                    "Limitação administrativa."
+                ],
+                ans: 1
+            },
+            {
+                q: "7. A forma de intervenção do Estado na propriedade caracterizada por ser um direito real de gozo, de natureza pública e caráter perpétuo, que impõe obrigação de suportar, é:",
+                opt: [
+                    "A requisição administrativa.",
+                    "A ocupação provisória.",
+                    "O tombamento compulsório.",
+                    "A limitação administrativa.",
+                    "A servidão administrativa."
+                ],
+                ans: 4
+            },
+            {
+                q: "8. Para guardar os maquinários pesados utilizados na construção de uma rodovia pública, o Estado utiliza transitoriamente um terreno baldio vizinho à obra. Trata-se de:",
+                opt: [
+                    "Ocupação provisória.",
+                    "Desapropriação temporária.",
+                    "Requisição administrativa.",
+                    "Servidão de trânsito.",
+                    "Encampação."
+                ],
+                ans: 0
+            },
+            {
+                q: "9. Considere os princípios dos serviços públicos. O princípio que fundamenta que o serviço não pode ser interrompido sem justa causa é o da:",
+                opt: [
+                    "Mutabilidade.",
+                    "Modicidade das tarifas.",
+                    "Generalidade.",
+                    "Continuidade.",
+                    "Impessoalidade."
+                ],
+                ans: 3
+            },
+            {
+                q: "10. Os serviços públicos usufruídos por usuários predeterminados, mensuráveis, e remunerados por taxa ou tarifa (ex: energia elétrica domiciliar) são classificados como:",
+                opt: [
+                    "Uti universi (gerais).",
+                    "Uti singuli (individuais).",
+                    "Indivisíveis.",
+                    "Compulsórios essenciais.",
+                    "Centralizados absolutos."
+                ],
+                ans: 1
+            },
+            {
+                q: "11. Julgue as afirmativas sobre a delegação de serviços públicos:\nI) A concessão possui natureza contratual, prazo determinado e não é precária.\nII) A permissão é ato discricionário, precário e formalizada por contrato de adesão.\nIII) A autorização de serviço público exige prévia licitação.",
+                opt: [
+                    "Apenas I está correta.",
+                    "Apenas I e II estão corretas.",
+                    "Apenas II e III estão corretas.",
+                    "I, II e III estão corretas.",
+                    "Apenas III está correta."
+                ],
+                ans: 1
+            },
+            {
+                q: "12. A retomada do serviço pelo poder concedente durante o prazo da concessão, por motivo de interesse público, mediante lei autorizativa específica e após prévio pagamento da indenização, denomina-se:",
+                opt: [
+                    "Caducidade.",
+                    "Rescisão.",
+                    "Anulação.",
+                    "Encampação.",
+                    "Reversão."
+                ],
+                ans: 3
+            },
+            {
+                q: "13. A extinção da concessão de serviço público motivada pela inexecução total ou parcial do contrato por culpa da concessionária recebe o nome de:",
+                opt: [
+                    "Encampação.",
+                    "Rescisão amigável.",
+                    "Caducidade.",
+                    "Força maior.",
+                    "Anulação judicial."
+                ],
+                ans: 2
+            },
+            {
+                q: "14. A respeito da autorização de serviço público, assinale a opção correta:",
+                opt: [
+                    "Possui natureza de contrato bilateral inalterável.",
+                    "Exige licitação na modalidade concorrência.",
+                    "Gera direito líquido e certo à indenização em caso de revogação.",
+                    "É ato administrativo discricionário, precário e independe de licitação.",
+                    "É delegada estritamente para pessoas jurídicas consorciadas."
+                ],
+                ans: 3
+            },
+            {
+                q: "15. Considere os seguintes bens:\nI. Edifício da Prefeitura Municipal.\nII. Praia de Copacabana.\nIII. Terreno da União sem destinação específica.\nEles são, respectivamente, classificados como bens públicos de:",
+                opt: [
+                    "Uso especial, uso comum do povo, dominicais.",
+                    "Uso especial, dominicais, uso comum do povo.",
+                    "Uso comum do povo, uso especial, dominicais.",
+                    "Dominicais, uso comum do povo, uso especial.",
+                    "Uso comum do povo, dominicais, uso especial."
+                ],
+                ans: 0
+            },
+            {
+                q: "16. O procedimento jurídico pelo qual o Estado retira a destinação pública de um bem de uso comum ou especial, transformando-o em bem dominical para viabilizar sua alienação, é a:",
+                opt: [
+                    "Afetação.",
+                    "Desapropriação.",
+                    "Retroatividade.",
+                    "Desafetação.",
+                    "Usucapião pública."
+                ],
+                ans: 3
+            },
+            {
+                q: "17. A respeito do regime jurídico dos bens públicos, é correto afirmar que:",
+                opt: [
+                    "Bens públicos podem ser adquiridos por usucapião, desde que a posse seja mansa por 15 anos.",
+                    "Todos os bens públicos são absolutamente inalienáveis, sem exceção.",
+                    "Os bens dominicais não são afetados a serviço público e podem ser alienados, observada a lei.",
+                    "Os bens públicos estão sujeitos à penhora nas execuções fiscais.",
+                    "Apenas os bens de uso especial gozam da característica de imprescritibilidade."
+                ],
+                ans: 2
+            },
+            {
+                q: "18. O controle exercido pela própria Administração Pública sobre seus atos, podendo anulá-los por ilegalidade ou revogá-los por conveniência e oportunidade, decorre do princípio da:",
+                opt: [
+                    "Indisponibilidade do interesse público.",
+                    "Autotutela.",
+                    "Ampla defesa.",
+                    "Separação dos Poderes.",
+                    "Reserva legal."
+                ],
+                ans: 1
+            },
+            {
+                q: "19. O controle exercido pelo Poder Judiciário sobre os atos da Administração Pública restringe-se:",
+                opt: [
+                    "À análise do mérito administrativo (conveniência e oportunidade).",
+                    "Aos aspectos de legalidade do ato, quando provocado.",
+                    "Exclusivamente ao controle financeiro e orçamentário.",
+                    "Aos atos proferidos exclusivamente pelo Poder Executivo Federal.",
+                    "À revogação de atos administrativos discricionários."
+                ],
+                ans: 1
+            },
+            {
+                q: "20. As Comissões Parlamentares de Inquérito (CPI) e a convocação de ministros de Estado são exemplos típicos de:",
+                opt: [
+                    "Controle interno de ofício.",
+                    "Controle judicial *a priori*.",
+                    "Controle político externo exercido pelo Legislativo.",
+                    "Controle financeiro do Tribunal de Contas.",
+                    "Controle social por ação popular."
+                ],
+                ans: 2
+            },
+            {
+                q: "21. A desapropriação de imóvel urbano por descumprimento da função social é competência:",
+                opt: [
+                    "Da União.",
+                    "Do Estado.",
+                    "Do Município.",
+                    "Do Distrito Federal exclusivamente.",
+                    "De Consórcios Públicos de Direito Privado."
+                ],
+                ans: 2
+            },
+            {
+                q: "22. Qual é o prazo de resgate dos títulos da dívida agrária utilizados para indenizar imóveis rurais desapropriados por descumprimento da função social?",
+                opt: [
+                    "Até 5 anos.",
+                    "Até 10 anos.",
+                    "Até 15 anos.",
+                    "Até 20 anos.",
+                    "Eles não possuem prazo fixo, dependendo de dotação orçamentária prévia."
+                ],
+                ans: 3
+            },
+            {
+                q: "23. Se a União desapropria um imóvel para construir um hospital e, no meio da obra, altera o projeto para construir uma escola pública no local, configurou-se:",
+                opt: [
+                    "Direito obrigatório à retrocessão.",
+                    "Tredestinação ilícita.",
+                    "Tredestinação lícita.",
+                    "Usurpação de função.",
+                    "Nulidade do decreto expropriatório."
+                ],
+                ans: 2
+            },
+            {
+                q: "24. Julgue a afirmativa: Na concessão de serviço público, a concessionária atua em nome próprio, por sua conta e risco, mediante tarifa paga pelo usuário.",
+                opt: [
+                    "Totalmente correta.",
+                    "Incorreta, pois atua em nome do Estado.",
+                    "Incorreta, pois o risco é inteiramente do Poder Concedente.",
+                    "Incorreta, pois a remuneração não pode ser via tarifa.",
+                    "Incorreta, pois quem atua por conta e risco é apenas o permissionário."
+                ],
+                ans: 0
+            },
+            {
+                q: "25. A prestação de serviços como transporte coletivo urbano e telefonia se enquadra tipicamente como serviço:",
+                opt: [
+                    "Essencial de execução direta exclusiva.",
+                    "Uti universi indivisível.",
+                    "Geral e gratuito.",
+                    "Compulsório de arrecadação tributária.",
+                    "De utilidade pública (pro-cidadão), podendo ser delegado."
+                ],
+                ans: 4
+            },
+            {
+                q: "26. Uma viatura da Polícia Militar é considerada um bem público:",
+                opt: [
+                    "Dominical.",
+                    "De uso comum do povo.",
+                    "De uso especial.",
+                    "Inalienável de forma absoluta e perpétua.",
+                    "Penhorável em caso de dívida civil do Estado."
+                ],
+                ans: 2
+            },
+            {
+                q: "27. Qual dos princípios dos serviços públicos fundamenta a impossibilidade de discriminação entre os usuários pelo prestador do serviço?",
+                opt: [
+                    "Continuidade.",
+                    "Impessoalidade (Generalidade).",
+                    "Modicidade.",
+                    "Mutabilidade.",
+                    "Eficiência material."
+                ],
+                ans: 1
+            },
+            {
+                q: "28. A instituição de um recurso administrativo hierárquico pelo administrado para que a autoridade superior reavalie uma decisão é um exemplo de controle:",
+                opt: [
+                    "Externo legislativo.",
+                    "Interno provocado.",
+                    "Judicial posterior.",
+                    "Externo prévio.",
+                    "Interno de ofício."
+                ],
+                ans: 1
+            },
+            {
+                q: "29. Caso uma concessionária de energia elétrica vá à falência, o contrato de concessão será:",
+                opt: [
+                    "Suspenso temporariamente até a recuperação.",
+                    "Transferido compulsoriamente para o credor principal.",
+                    "Prorrogado de ofício.",
+                    "Extinto.",
+                    "Transformado em permissão."
+                ],
+                ans: 3
+            },
+            {
+                q: "30. Sobre a retrocessão, é correto afirmar:",
+                opt: [
+                    "Ocorre mesmo quando há tredestinação lícita.",
+                    "É o direito de o ente público reaver o bem alienado.",
+                    "É o direito de preferência do ex-proprietário em readquirir o imóvel expropriado caso não receba a destinação pública.",
+                    "É o pagamento parcelado da indenização prévia.",
+                    "Aplica-se apenas aos casos de tombamento provisório."
+                ],
+                ans: 2
+            }
+        ];
+
+        const quizContainer = document.getElementById("quiz-container");
+
+        // Render Quiz
+        quizData.forEach((item, index) => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+            card.id = `q-card-${index}`;
+
+            const questionText = document.createElement("div");
+            questionText.className = "question-text";
+            questionText.innerText = item.q;
+            card.appendChild(questionText);
+
+            const optionsDiv = document.createElement("div");
+            optionsDiv.className = "options";
+
+            item.opt.forEach((optText, optIndex) => {
+                const label = document.createElement("label");
+                label.id = `label-q${index}-o${optIndex}`;
+                
+                const input = document.createElement("input");
+                input.type = "radio";
+                input.name = `question${index}`;
+                input.value = optIndex;
+
+                label.appendChild(input);
+                label.appendChild(document.createTextNode(optText));
+                optionsDiv.appendChild(label);
+            });
+
+            card.appendChild(optionsDiv);
+            quizContainer.appendChild(card);
+        });
+
+        // Handle Submission
+        document.getElementById("quiz-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            let correctCount = 0;
+            let wrongCount = 0;
+            let unanswered = 0;
+
+            quizData.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="question${index}"]:checked`);
+                const card = document.getElementById(`q-card-${index}`);
+                
+                // Reset styling
+                const allLabels = card.querySelectorAll('label');
+                allLabels.forEach(lbl => {
+                    lbl.classList.remove('correct-answer', 'wrong-answer');
+                });
+
+                if (selected) {
+                    const selVal = parseInt(selected.value);
+                    if (selVal === item.ans) {
+                        correctCount++;
+                        document.getElementById(`label-q${index}-o${selVal}`).classList.add('correct-answer');
+                    } else {
+                        wrongCount++;
+                        document.getElementById(`label-q${index}-o${selVal}`).classList.add('wrong-answer');
+                        // Highlight correct answer
+                        document.getElementById(`label-q${index}-o${item.ans}`).classList.add('correct-answer');
+                    }
+                } else {
+                    unanswered++;
+                    // Highlight correct answer if missed
+                    document.getElementById(`label-q${index}-o${item.ans}`).classList.add('correct-answer');
+                }
+            });
+
+            const resultContainer = document.getElementById("result-container");
+            resultContainer.style.display = "block";
+            
+            let scoreHTML = `<h3>Resultado do Simulado</h3>`;
+            scoreHTML += `<p><strong>Acertos:</strong> ${correctCount}</p>`;
+            scoreHTML += `<p><strong>Erros:</strong> ${wrongCount}</p>`;
+            if (unanswered > 0) {
+                scoreHTML += `<p><strong>Não respondidas:</strong> ${unanswered}</p>`;
+            }
+
+            const percentage = Math.round((correctCount / quizData.length) * 100);
+            scoreHTML += `<p><strong>Aproveitamento:</strong> ${percentage}%</p>`;
+
+            if (percentage >= 70) {
+                resultContainer.className = "score-good";
+                scoreHTML += `<p>Parabéns! Excelente desempenho.</p>`;
+            } else {
+                resultContainer.className = "score-bad";
+                scoreHTML += `<p>Continue estudando os pontos de erro no resumo, você consegue!</p>`;
+            }
+
+            resultContainer.innerHTML = scoreHTML;
+            window.scrollTo({ top: resultContainer.offsetTop - 50, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
